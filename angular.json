@@ -71,6 +71,32 @@
           "builder": "@angular/build:unit-test"
         }
       }
+    },
+    "wizard": {
+      "projectType": "library",
+      "root": "projects/wizard",
+      "sourceRoot": "projects/wizard/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/wizard/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/wizard/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/wizard/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }

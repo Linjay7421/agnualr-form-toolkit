@@ -1,0 +1,68 @@
+classDiagram
+    WizardFlowService <|-- AuthFlowService : Inheritance
+    WizardFlowService <|-- ApplyFlowService : Inheritance
+
+    WizardFlowService o-- "1" Steps : Aggregation
+    note for Steps "Provide step control logic (next/prev + token strategy)"
+
+    class Steps{
+        +ReadonlyArray~IStepDefinition~ value
+        -ReadonlyArray~IStepDefinition~ list
+
+        +isLast(stepId: string) boolean
+        +isFirst(stepId: string) boolean
+        +next(stepId: string) IStepDefinition | null
+        +prev(stepId: string) IStepDefinition | null
+        -findIndex(stepId: string) number
+        -mapTokenAttributes(list: Array~IStep~, type: AuthType) Array~IStepDefinition~
+    }
+
+    class WizardFlowService{
+        %% Fields
+        -Steps steps
+        #string stepType
+        -TokenBucket tokens
+        -BehaviorSubject~IStepDefinition | null~ currentStepSubject
+        +Observable~IStepDefinition | null~ currentStep$
+        #string nextStageUrl
+
+        %% Getters (snapshots)
+        +tokenSnapshot TokenBucket
+        +currentStep IStepDefinition | null
+        +allSteps ReadonlyArray~IStepDefinition~
+        +dumpBucket Readonly~TokenBucket~
+
+        %% Methods
+        +goPrev() IStepDefinition | null
+        +goNext() IStepDefinition | null
+        +isLastStep() boolean
+        +canAccess(stepId: string) boolean
+        +setSteps(rawSteps: Array~IStep~, mode: AuthType) void
+        +advance() Observable~any~
+        +mergeTokens(newTokens: TokenBucket) void
+
+        %% Protected
+        #mapDtoToStep(stage: StageId, dto: Array~IApiStepDto~) Array~IStepDefinition~
+
+        %% Abstract
+        +loadStepsFromApi() Observable~IApiStepDto[]~*
+        +validateInfo(TPayload) Observable~TResponse~*
+        +completeFlow() Observable~any~*
+    }
+
+    namespace CaseFlowService {
+        class AuthFlowService{
+            #string stepType
+            #string nextStageUrl
+            +loadStepsFromApi() Observable~IApiStepDto[]~
+            +validateInfo(TPayload) Observable~TResponse~
+            +completeFlow() Observable~any~
+        }
+        class ApplyFlowService{
+            #string stepType
+            #string nextStageUrl
+            +loadStepsFromApi() Observable~IApiStepDto[]~
+            +validateInfo(TPayload) Observable~TResponse~
+            +completeFlow() Observable~any~
+        }
+    }
