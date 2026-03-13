@@ -2,14 +2,16 @@
     "$schema": "../node_modules/json-server/schema.json",
     "auth": [
         {
-            "id": "1",
-            "title": "a title",
-            "views": 100
+            "Name": "Step 1",
+            "Type": "validation",
+            "Sort": 1,
+            "Description": "First step"
         },
         {
-            "id": "2",
-            "title": "another title",
-            "views": 200
+            "Name": "Step 2",
+            "Type": "apply",
+            "Sort": 2,
+            "Description": "Second step"
         }
     ]
 }
