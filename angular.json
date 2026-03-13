@@ -103,6 +103,32 @@
           }
         }
       }
+    },
+    "form-ui": {
+      "projectType": "library",
+      "root": "projects/form-ui",
+      "sourceRoot": "projects/form-ui/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/form-ui/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/form-ui/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/form-ui/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }
