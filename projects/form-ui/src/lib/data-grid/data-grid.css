@@ -1,0 +1,50 @@
+:host {
+    display: block;
+}
+
+.data-grid {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+th,
+td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+th {
+    font-weight: 600;
+    text-align: left;
+    user-select: none;
+    white-space: nowrap;
+}
+
+th.sortable {
+    cursor: pointer;
+}
+
+.sort-indicator {
+    margin-left: 0.35rem;
+    font-size: 0.85em;
+}
+
+.align-left {
+    text-align: left;
+}
+
+.align-center {
+    text-align: center;
+}
+
+.align-right {
+    text-align: right;
+}
+
+.no-record-cell {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #6b7280;
+}

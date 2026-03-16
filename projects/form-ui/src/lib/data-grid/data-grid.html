@@ -1,0 +1,54 @@
+<table class="data-grid">
+    <thead>
+        <tr>
+            @for (col of columns; track $index) {
+            <th [style.width]="col.size" [class.sortable]="col.sortable" [class.align-left]="col.align === 'left'"
+                [class.align-center]="col.align === 'center'" [class.align-right]="col.align === 'right'"
+                (click)="toggleSort(col)">
+                <span>{{ col.title }}</span>
+
+                @if (col.sortable) {
+                <span class="sort-indicator">
+                    @switch (getSortDirection(col)) {
+                    @case ('asc') { ▲ }
+                    @case ('desc') { ▼ }
+                    @default { ⇅ }
+                    }
+                </span>
+                }
+            </th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @for (row of displayItems(); let i = $index; track trackByIndex($index)) {
+        <tr>
+            @for (col of columns; track $index) {
+            <td [class]="col.classes" [class.align-left]="col.align === 'left'"
+                [class.align-center]="col.align === 'center'" [class.align-right]="col.align === 'right'">
+                @if (isTemplateColumn(col) && col.cellTpl) {
+                <ng-container [ngTemplateOutlet]="col.cellTpl" [ngTemplateOutletContext]="{
+                  $implicit: row,
+                  row: row,
+                  index: i,
+                  value: col.valueOf(row, i)
+                }" />
+                } @else {
+                {{ col.valueOf(row, i) }}
+                }
+            </td>
+            }
+        </tr>
+        } @empty {
+        <tr>
+            <td [attr.colspan]="colNum" class="no-record-cell">
+                @if (noRecord?.template) {
+                <ng-container [ngTemplateOutlet]="noRecord!.template!" />
+                } @else {
+                No data
+                }
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
