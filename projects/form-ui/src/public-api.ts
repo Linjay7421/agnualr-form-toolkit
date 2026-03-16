@@ -8,3 +8,4 @@ export * from './lib/property-column/property-column';
 export * from './lib/template-column/template-column';
 export * from './lib/no-record/no-record';
 export * from './lib/validators';
+export * from './lib/pipes';
