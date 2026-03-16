@@ -6,7 +6,7 @@ import {
 } from '@angular/forms';
 import { isValidNID } from './utils/national-id.util';
 
-export class CustomizeValidator {
+export class CustomValidator {
     static required(message = 'This field is required.'): ValidatorFn {
         return (control: AbstractControl): ValidationErrors | null => {
             const result = Validators.required(control);
@@ -102,7 +102,7 @@ export class CustomizeValidator {
 
             if (typeof value !== 'string') {
                 return {
-                    taiwanNationalId: {
+                    nationalId: {
                         actualValue: value,
                         message,
                     },
@@ -112,7 +112,7 @@ export class CustomizeValidator {
             return isValidNID(value.toUpperCase())
                 ? null
                 : {
-                    taiwanNationalId: {
+                    nationalId: {
                         actualValue: value,
                         message,
                     },
