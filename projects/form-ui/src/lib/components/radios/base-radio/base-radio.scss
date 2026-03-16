@@ -1,0 +1,73 @@
+.ui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+}
+
+.ui-radio-input {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* hide native radio but keep accessibility */
+.ui-radio-input input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* outer circle */
+.ui-radio-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #777;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* inner dot */
+.ui-radio-circle::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+/* checked state */
+.ui-radio.checked .ui-radio-circle {
+  border-color: #1976d2;
+}
+
+.ui-radio.checked .ui-radio-circle::after {
+  background: #1976d2;
+}
+
+/* hover */
+.ui-radio:hover .ui-radio-circle {
+  border-color: #1976d2;
+}
+
+/* disabled */
+.ui-radio.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ui-radio-label {
+  line-height: 1;
+}
+
+.ui-radio-input input:focus + .ui-radio-circle {
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+}
