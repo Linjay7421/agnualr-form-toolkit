@@ -24,9 +24,7 @@ export class BaseRadio implements ControlValueAccessor {
   disabled = false;
   name!: string;
 
-  constructor(@Optional() @Host() private group: RadioGroup) {
-    console.log('BaseRadio constructor', group);
-  }
+  constructor(@Optional() @Host() private group: RadioGroup) {}
 
   private onChangeFn: (value: any) => void = () => {};
   private onTouchedFn: () => void = () => {};
