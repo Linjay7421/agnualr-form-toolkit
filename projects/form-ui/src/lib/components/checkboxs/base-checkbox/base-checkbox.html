@@ -1,0 +1,16 @@
+<label class="ui-radio" [class.checked]="checked" [class.disabled]="disabled">
+  <span class="ui-radio-input">
+    <input
+      type="checkbox"
+      [checked]="checked"
+      [disabled]="disabled"
+      (change)="onChange()"
+      (blur)="onTouched()"
+    />
+    <span class="ui-radio-circle"></span>
+  </span>
+
+  <span class="ui-radio-label">
+    <ng-content></ng-content>
+  </span>
+</label>
