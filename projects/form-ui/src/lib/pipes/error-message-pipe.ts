@@ -12,8 +12,8 @@ export class ErrorMessagePipe implements PipeTransform {
 
     if (!control.errors) return null;
 
-    if (isDevMode())
-      return JSON.stringify(control.errors);
+    // if (isDevMode())
+    //   return JSON.stringify(control.errors);
 
     const errors: ValidationErrors = control.errors;
 
