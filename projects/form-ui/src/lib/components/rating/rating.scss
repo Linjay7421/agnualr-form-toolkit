@@ -1,0 +1,32 @@
+.rating-item {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  .rating-icon {
+    color: white;
+  }
+
+  &.is-active {
+    .rating-icon {
+      outline-color: lightblue;
+      color: #f59e0b;
+    }
+  }
+}
+
+.rating-item.is-active {
+  .rating-icon {
+    filter: drop-shadow(0 0 0.5px #f59e0b);
+    stroke-width: 0;
+  }
+}
+
+.rating-icon {
+  width: 2em;
+  height: 2em;
+  display: block;
+  stroke: #d1d5dc;
+  stroke-width: 2px;
+  transition: all 0.1s ease-in-out;
+}

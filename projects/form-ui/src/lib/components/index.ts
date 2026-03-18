@@ -10,6 +10,9 @@ export * from './checkboxs/checkbox-group/checkbox-group';
 // Ranges
 export * from './ranges/slider/slider';
 
+// Rating
+export * from './rating/rating';
+
 // General UI
 export * from './card/card';
 export * from './button/button';
