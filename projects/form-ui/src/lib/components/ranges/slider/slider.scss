@@ -1,0 +1,56 @@
+$slider-track-height: 16px;
+$slider-thumb-size: 16px;
+$slider-thumb-radius: 999px;
+$slider-thumb-background-color: #fff;
+$slider-thumb-border-color: #333;
+$slider-thumb-border-style: solid;
+$slider-thumb-border-width: 1px;
+
+.slider {
+  position: relative;
+  width: 300px;
+  height: 24px;
+}
+
+.slider__track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: $slider-track-height;
+  padding-left: $slider-thumb-size;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: #ddd;
+}
+
+.slider__fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: $slider-track-height;
+  transform: translateY(-50%);
+  border-top-left-radius: $slider-thumb-radius;
+  border-bottom-left-radius: $slider-thumb-radius;
+  background: #333;
+}
+
+.slider__thumb {
+  position: absolute;
+  top: 50%;
+  width: $slider-thumb-size;
+  height: $slider-thumb-size;
+  transform: translate(-50%, -50%);
+  border-radius: $slider-thumb-radius;
+  border-color: $slider-thumb-border-color;
+  border-style: $slider-thumb-border-style;
+  border-width: $slider-thumb-border-width;
+  background: $slider-thumb-background-color;
+  cursor: pointer;
+}
+
+:host {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75em;
+}

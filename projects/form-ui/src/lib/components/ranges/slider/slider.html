@@ -1,0 +1,19 @@
+<p>slider works!</p>
+<span>
+  <ng-content select="[prefix]"></ng-content>
+</span>
+<div class="slider" #track (click)="onTrackClick($event)">
+  <div class="slider__track"></div>
+  <div class="slider__fill" [style.width.%]="percent"></div>
+  <button
+    type="button"
+    class="slider__thumb"
+    [style.left.%]="percent"
+    (mousedown)="onThumbMouseDown($event)"
+  ></button>
+</div>
+<span>
+  <ng-content select="[suffix]"></ng-content>
+</span>
+
+<p>Value: {{ value }}</p>
