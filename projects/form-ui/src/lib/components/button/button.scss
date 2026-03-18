@@ -1,0 +1,41 @@
+$button-background-color: #1d4ed8;
+$button-border-color: #fff;
+$button-border-radius: 4px;
+$button-padding: 0.5em 1em;
+$button-font-size: 1em;
+$button-font-weight: bold;
+$button-text-color: #fff;
+$button-hover-background-color: darken($button-background-color, 10%);
+$button-hover-border-color: darken($button-border-color, 10%);
+$button-hover-text-color: #fff;
+$button-disabled-background-color: #cbd5e0;
+$button-disabled-border-color: #cbd5e0;
+$button-disabled-text-color: #fff;
+$button-space: 0.5em;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: $button-space;
+  background-color: $button-background-color;
+  border: 1px solid $button-border-color;
+  border-radius: $button-border-radius;
+  padding: $button-padding;
+  font-size: $button-font-size;
+  font-weight: $button-font-weight;
+  color: $button-text-color;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: $button-hover-background-color;
+    border-color: $button-hover-border-color;
+    color: $button-hover-text-color;
+  }
+
+  &:disabled {
+    background-color: $button-disabled-background-color;
+    border-color: $button-disabled-border-color;
+    color: $button-disabled-text-color;
+    cursor: not-allowed;
+  }
+}

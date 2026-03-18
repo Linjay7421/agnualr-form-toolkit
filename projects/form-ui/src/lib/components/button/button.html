@@ -1,0 +1,19 @@
+<!-- Prefix icon -->
+@if (hasPrefix) {
+  <span>
+    prefix
+    <ng-content select="[prefix-icon]"></ng-content>
+  </span>
+}
+<!-- Button context -->
+<span>
+  <ng-content></ng-content>
+</span>
+<!-- suffix icon -->
+@if (hasSuffix) {
+  <span class="flex">
+    <ng-content select="[lib-suffix-icon]">
+      suffix
+    </ng-content>
+  </span>
+}
