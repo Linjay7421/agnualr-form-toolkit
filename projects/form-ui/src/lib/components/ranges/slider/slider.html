@@ -1,19 +1,29 @@
-<p>slider works!</p>
 <span>
   <ng-content select="[prefix]"></ng-content>
 </span>
-<div class="slider" #track (click)="onTrackClick($event)">
-  <div class="slider__track"></div>
-  <div class="slider__fill" [style.width.%]="percent"></div>
-  <button
-    type="button"
-    class="slider__thumb"
-    [style.left.%]="percent"
-    (mousedown)="onThumbMouseDown($event)"
-  ></button>
+<div class="slider">
+  <!-- Track, Fill, Thumb -->
+  <div class="slider__track-wrapper" #track (click)="onTrackClick($event)">
+    <div class="slider__track"></div>
+    <div class="slider__fill" [style.width.%]="percent"></div>
+    <button
+      type="button"
+      class="slider__thumb"
+      [style.left.%]="percent"
+      (mousedown)="onThumbMouseDown($event)"
+    ></button>
+  </div>
+
+  <!-- Ticks -->
+  <div class="slider__ticks">
+    @for (tick of ticks; track $index) {
+      <div class="slider__tick" [style.left.%]="getTickPercent(tick)">
+        <div class="slider__tick-line"></div>
+        <div class="slider__tick-label">{{ tick }}</div>
+      </div>
+    }
+  </div>
 </div>
 <span>
   <ng-content select="[suffix]"></ng-content>
 </span>
-
-<p>Value: {{ value }}</p>

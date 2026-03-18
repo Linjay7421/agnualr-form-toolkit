@@ -1,26 +1,51 @@
-import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
+import { JsonPipe } from '@angular/common';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  OnChanges,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 
 @Component({
   selector: 'lib-slider',
-  imports: [],
+  imports: [JsonPipe],
   templateUrl: './slider.html',
   styleUrl: './slider.scss',
 })
-export class Slider {
+export class Slider implements OnChanges {
   @ViewChild('track', { static: true }) trackRef!: ElementRef<HTMLElement>;
   prefix = '';
   suffix = '';
   min = 0;
-  max = 5;
-  step = 1;
+  max = 100;
+  step = 5;
   value = 0;
+  ticks: number[] = [];
+  tickCount = 5;
+  niceTicks = true;
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  constructor(private cdr: ChangeDetectorRef) {
+    this.rebuildTicks();
+  }
 
   private dragging = false;
 
   get percent(): number {
     return ((this.value - this.min) / (this.max - this.min)) * 100;
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['min'] || changes['max'] || changes['tickCount'] || changes['niceTicks']) {
+      this.rebuildTicks();
+    }
+  }
+
+  private rebuildTicks(): void {
+    this.ticks = this.niceTicks
+      ? this.generateNiceTicks(this.tickCount)
+      : this.generateFallbackTicks(this.tickCount);
   }
 
   onThumbMouseDown(event: MouseEvent): void {
@@ -61,5 +86,52 @@ export class Slider {
 
   onTrackClick(event: MouseEvent) {
     this.updateValueFromClientX(event.clientX);
+  }
+
+  generateTicks(count: number): number[] {
+    const step = (this.max - this.min) / (count - 1);
+    return Array.from({ length: count }, (_, i) => Math.round(this.min + step * i));
+  }
+
+  private getNiceStep(step: number): number {
+    const magnitude = Math.pow(10, Math.floor(Math.log10(step)));
+    const residual = step / magnitude;
+
+    if (residual >= 5) return 5 * magnitude;
+    if (residual >= 2) return 2 * magnitude;
+    return 1 * magnitude;
+  }
+
+  getTickPercent(value: number): number {
+    return ((value - this.min) / (this.max - this.min)) * 100;
+  }
+
+  generateNiceTicks(count: number): number[] {
+    const range = this.max - this.min;
+
+    if (range <= 0) return [this.min];
+
+    const roughStep = range / (count - 1);
+    const niceStep = this.getNiceStep(roughStep);
+
+    const niceMin = Math.ceil(this.min / niceStep) * niceStep;
+    const niceMax = Math.floor(this.max / niceStep) * niceStep;
+
+    const ticks: number[] = [];
+
+    for (let v = niceMin; v <= niceMax; v += niceStep) {
+      ticks.push(v);
+    }
+
+    // ensure always 5 ticks (fallback if not enough)
+    if (ticks.length < count) {
+      return this.generateFallbackTicks(count);
+    }
+
+    return ticks;
+  }
+  generateFallbackTicks(count: number): number[] {
+    const step = (this.max - this.min) / (count - 1);
+    return Array.from({ length: count }, (_, i) => Math.round(this.min + step * i));
   }
 }

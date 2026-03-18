@@ -5,10 +5,13 @@ $slider-thumb-background-color: #fff;
 $slider-thumb-border-color: #333;
 $slider-thumb-border-style: solid;
 $slider-thumb-border-width: 1px;
-
 .slider {
-  position: relative;
   width: 300px;
+}
+
+/* track */
+.slider__track-wrapper {
+  position: relative;
   height: 24px;
 }
 
@@ -53,4 +56,30 @@ $slider-thumb-border-width: 1px;
   display: flex;
   flex-direction: row;
   gap: 0.75em;
+}
+
+/* ticks */
+.slider__ticks {
+  position: relative;
+  height: 24px;
+  margin-top: 8px;
+}
+
+.slider__tick {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.slider__tick-line {
+  width: 2px;
+  height: 6px;
+  background: #999;
+  margin: 0 auto;
+}
+
+.slider__tick-label {
+  font-size: 10px;
+  margin-top: 2px;
+  color: #666;
 }
