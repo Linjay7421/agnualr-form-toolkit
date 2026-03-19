@@ -1,0 +1,8 @@
+<ng-content select="[prefix]"></ng-content>
+<input
+  type="text"
+  [placeholder]="placeholder"
+  (input)="onChangeFn($event.target.value)"
+  (blur)="onTouchedFn()"
+/>
+<ng-content select="[suffix]"></ng-content>
