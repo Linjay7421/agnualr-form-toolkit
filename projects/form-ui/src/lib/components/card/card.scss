@@ -1,0 +1,27 @@
+$ui-card-border-radius: 0.75rem;
+$ui-card-background-color: #fff;
+$ui-card-box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+$ui-card-padding: 1rem;
+$ui-card-border-width: 1px;
+$ui-card-border-color: #d1d5dc;
+$ui-card-border-focus-color: #2b7fff;
+$ui-card-border-focus-width: 4px;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: $ui-card-padding;
+  background-color: $ui-card-background-color;
+  box-shadow: $ui-card-box-shadow;
+  border-radius: $ui-card-border-radius;
+  border-width: $ui-card-border-width;
+  border-color: $ui-card-border-color;
+
+  &.focus {
+    border-color: $ui-card-border-focus-color;
+    border-left-width: $ui-card-border-focus-width;
+    border-right-width: $ui-card-border-width;
+    border-top-width: $ui-card-border-width;
+    border-bottom-width: $ui-card-border-width;
+  }
+}
