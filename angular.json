@@ -29,7 +29,10 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "src/styles.scss",
+              "projects/form-ui/src/lib/style.scss"
+            ]
           },
           "configurations": {
             "production": {
@@ -106,6 +109,11 @@
     },
     "form-ui": {
       "projectType": "library",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
       "root": "projects/form-ui",
       "sourceRoot": "projects/form-ui/src",
       "prefix": "lib",
