@@ -1,0 +1,47 @@
+.collapse-container {
+  // border: 1px solid #dcdcdc;
+  // border-radius: 12px;
+  overflow: hidden;
+  // background: #fff;
+
+  &.is-disabled {
+    opacity: 0.6;
+  }
+}
+
+.collapse__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.collapse__title {
+  font-weight: 600;
+}
+
+.collapse__icon {
+  transition: transform 0.2s ease;
+
+  &.is-rotated {
+    transform: rotate(180deg);
+  }
+}
+
+.collapse__content {
+  border-top: 1px solid #eee;
+}
+
+.collapse__body {
+  padding: 16px;
+}

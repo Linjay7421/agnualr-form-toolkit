@@ -1,0 +1,36 @@
+<div class="collapse-container" [class.is-expanded]="expanded" [class.is-disabled]="disabled">
+  <button
+    type="button"
+    class="collapse__trigger"
+    [id]="triggerId"
+    [attr.aria-expanded]="expanded"
+    [attr.aria-controls]="contentId"
+    [disabled]="disabled"
+    (click)="toggle()"
+  >
+    <span class="collapse__icon" [class.is-rotated]="expanded" aria-hidden="true"> ▼ </span>
+    <span class="collapse__header">
+      @if (header) {
+        <ng-content select="[collapseHeader]"></ng-content>
+      } @else {
+        <span class="collapse__title">{{ title }}</span>
+      }
+    </span>
+  </button>
+
+  <div
+    class="collapse__content"
+    [id]="contentId"
+    role="region"
+    [attr.aria-labelledby]="triggerId"
+    [hidden]="!expanded"
+  >
+    <div class="collapse__body">
+      @if (body) {
+        <ng-content select="[collapseBody]"></ng-content>
+      } @else {
+        <ng-content></ng-content>
+      }
+    </div>
+  </div>
+</div>
