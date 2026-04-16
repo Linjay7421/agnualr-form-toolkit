@@ -3,18 +3,27 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
+  forwardRef,
   OnChanges,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
   selector: 'lib-slider',
   imports: [JsonPipe],
   templateUrl: './slider.html',
   styleUrl: './slider.scss',
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => Slider),
+      multi: true,
+    },
+  ],
 })
-export class Slider implements OnChanges {
+export class Slider implements OnChanges, ControlValueAccessor {
   @ViewChild('track', { static: true }) trackRef!: ElementRef<HTMLElement>;
   prefix = '';
   suffix = '';
@@ -26,8 +35,34 @@ export class Slider implements OnChanges {
   tickCount = 5;
   niceTicks = true;
 
+  disabled = false;
+
+  private onChange: (value: number) => void = () => {};
+  private onTouched: () => void = () => {};
+
   constructor(private cdr: ChangeDetectorRef) {
     this.rebuildTicks();
+  }
+
+  // ControlValueAccessor
+  writeValue(value: number): void {
+    if (value !== null && value !== undefined) {
+      this.value = Math.max(this.min, Math.min(value, this.max));
+      this.cdr.markForCheck();
+    }
+  }
+
+  registerOnChange(fn: (value: number) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled = isDisabled;
+    this.cdr.markForCheck();
   }
 
   private dragging = false;
@@ -49,9 +84,10 @@ export class Slider implements OnChanges {
   }
 
   onThumbMouseDown(event: MouseEvent): void {
-    console.log('dragging');
+    if (this.disabled) return;
     event.preventDefault();
     this.dragging = true;
+    this.onTouched();
 
     const handleMouseMove = (moveEvent: MouseEvent) => {
       if (!this.dragging) return;
@@ -81,10 +117,13 @@ export class Slider implements OnChanges {
     const steppedValue = Math.round((rawValue - this.min) / this.step) * this.step + this.min;
 
     this.value = Math.max(this.min, Math.min(steppedValue, this.max));
+    this.onChange(this.value);
     this.cdr.markForCheck();
   }
 
   onTrackClick(event: MouseEvent) {
+    if (this.disabled) return;
+    this.onTouched();
     this.updateValueFromClientX(event.clientX);
   }
 
