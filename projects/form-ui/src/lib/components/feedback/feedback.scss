@@ -1,0 +1,15 @@
+:host(.feedback-success) {
+  color: var(--ui-color-success);
+}
+
+:host(.feedback-error) {
+  color: var(--ui-color-danger);
+}
+
+:host(.feedback-warning) {
+  color: var(--ui-color-warning);
+}
+
+:host(.feedback-info) {
+  color: var(--ui-color-info);
+}
