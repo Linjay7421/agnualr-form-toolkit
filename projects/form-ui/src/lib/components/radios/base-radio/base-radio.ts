@@ -1,4 +1,4 @@
-import { Component, Host, Input, Optional } from '@angular/core';
+import { Component, forwardRef, Host, Input, Optional } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { RadioGroup } from '../radio-group/radio-group';
 
@@ -8,7 +8,7 @@ import { RadioGroup } from '../radio-group/radio-group';
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: BaseRadio,
+      useExisting: forwardRef(() => BaseRadio),
       multi: true,
     },
   ],
@@ -24,13 +24,13 @@ export class BaseRadio implements ControlValueAccessor {
   disabled = false;
   name!: string;
 
-  constructor(@Optional() @Host() private group: RadioGroup) {}
+  constructor(@Optional() @Host() protected group: RadioGroup) {}
 
-  private onChangeFn: (value: any) => void = () => {};
-  private onTouchedFn: () => void = () => {};
+  protected onChangeFn: (value: any) => void = () => {};
+  protected onTouchedFn: () => void = () => {};
 
   writeValue(obj: any): void {
-    this.checked = obj === this.value;
+    this.checked = this.isMatch(obj);
   }
 
   registerOnChange(fn: any): void {
@@ -77,5 +77,17 @@ export class BaseRadio implements ControlValueAccessor {
 
   setName(name: string): void {
     this.name = name;
+  }
+
+  protected isMatch(model: any): boolean {
+    console.log(this.extractOption(model), this.extractOption(this.value));
+    return this.extractOption(model) === this.extractOption(this.value);
+  }
+
+  protected extractOption(value: any): any {
+    if (value && typeof value === 'object' && 'option' in value) {
+      return value.option;
+    }
+    return value;
   }
 }

@@ -1,6 +1,7 @@
 export * from './fields';
 // Radios
 export * from './radios/base-radio/base-radio';
+export * from './radios/input-radio/input-radio';
 export * from './radios/radio-group/radio-group';
 
 // Checkboxs

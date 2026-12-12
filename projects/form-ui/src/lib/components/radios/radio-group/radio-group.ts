@@ -16,7 +16,7 @@ import { BaseRadio } from '../base-radio/base-radio';
 })
 export class RadioGroup implements ControlValueAccessor, AfterContentInit {
   @ContentChildren(BaseRadio) radios!: QueryList<BaseRadio>;
-  value: any;
+  value: any = null;
 
   private onChangeFn = (value: any) => {};
   private onTouchedFn = () => {};
@@ -50,6 +50,7 @@ export class RadioGroup implements ControlValueAccessor, AfterContentInit {
     if (!this.radios) return;
     this.radios.forEach((r) => {
       r.checked = r.value === this.value;
+      // console.log(r.value, this.value)
     });
   }
 
