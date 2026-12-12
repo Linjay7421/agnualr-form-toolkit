@@ -1,0 +1,18 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.field__label-wrap {
+  ::ng-deep {
+    p {
+      font-weight: bold;
+      color: #364153;
+    }
+    span {
+      color: #4a5565;
+      font-size: 0.875em;
+    }
+  }
+}
