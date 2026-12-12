@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { AbstractField } from '../components';
-import { VisibilityService } from './jump-rule-engine copy';
+import { VisibilityService } from './visibility';
 import { ConditionEvaluatorService } from './condition-evaluator';
 
 export interface JumpRule {

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ConditionGroup, SingleCondition } from './jump-rule-engine copy';
+import { ConditionGroup, SingleCondition } from './jump-engine';
 
 export type AnswerMap = Record<string, any>;
 
