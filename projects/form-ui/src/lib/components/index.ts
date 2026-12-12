@@ -7,6 +7,12 @@ export * from './radios/radio-group/radio-group';
 export * from './checkboxs/base-checkbox/base-checkbox';
 export * from './checkboxs/checkbox-group/checkbox-group';
 
+// Dropdown
+export * from './dropdown/dropdown';
+export * from './dropdown/dropdown-item';
+export * from './dropdown/dropdown-trigger';
+export * from './dropdown/dropdown-menu';
+
 // Ranges
 export * from './ranges/slider/slider';
 

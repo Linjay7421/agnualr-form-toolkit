@@ -1,0 +1,11 @@
+<div class="ui-dropdown">
+  <div class="ui-dropdown__trigger" (click)="toggle()">
+    <ng-content select="[dropdownTrigger]"></ng-content>
+  </div>
+
+  @if (opened()) {
+    <div class="ui-dropdown__menu">
+      <ng-content select="[dropdownMenu]"></ng-content>
+    </div>
+  }
+</div>

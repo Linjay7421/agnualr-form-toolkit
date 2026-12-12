@@ -1,0 +1,29 @@
+$dropdown-border-color: #364153;
+
+:host {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+}
+
+.ui-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.ui-dropdown__trigger {
+  cursor: pointer;
+}
+
+.ui-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 180px;
+  padding: 0.25rem;
+  border: 1px solid #dcdcdc;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+}
