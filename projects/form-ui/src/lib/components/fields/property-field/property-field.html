@@ -1,0 +1,13 @@
+@if (config.type === 'text') {
+  <input />
+}
+
+@if (config.type === 'select') {
+  <select name="" id="">
+    <option value="null" selected>請填寫</option>
+  </select>
+}
+
+@if (config.type === 'textarea') {
+  <textarea name="" id="" placeholder="請填寫"></textarea>
+}
