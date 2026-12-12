@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Form-UI Design Tokens (CSS Custom Properties)
+   ==========================================================================
+   Usage:  @use 'tokens' in any component SCSS, or include this file globally.
+   Override any token on :root or on a parent element to theme the library.
+   ========================================================================== */
+
+:root {
+  /* -----------------------------------------------------------------------
+     1. Primitive / Color Palette
+     ----------------------------------------------------------------------- */
+
+  /* --- brand --- */
+  --ui-color-primary: #1d4ed8;
+  --ui-color-primary-hover: #1939a8;
+  --ui-color-primary-focus: #2b7fff;
+  --ui-color-primary-ring: rgba(25, 118, 210, 0.2);
+
+  /* --- neutral --- */
+  --ui-color-white: #fff;
+  --ui-color-black: #000;
+  --ui-color-gray-50: #f9fafb;
+  --ui-color-gray-100: #f3f4f6;
+  --ui-color-gray-200: #e5e7eb;
+  --ui-color-gray-300: #d1d5dc;
+  --ui-color-gray-400: #cbd5e0;
+  --ui-color-gray-500: #6b7280;
+  --ui-color-gray-600: #4a5565;
+  --ui-color-gray-700: #364153;
+  --ui-color-gray-800: #333;
+  --ui-color-gray-900: #111;
+
+  /* --- semantic --- */
+  --ui-color-warning: #f59e0b;
+  --ui-color-danger: #ef4444;
+  --ui-color-success: #10b981;
+  --ui-color-info: #3b82f6;
+  --ui-color-border: var(--ui-color-gray-400);
+  --ui-color-border-light: #dcdcdc;
+  --ui-color-border-lighter: #eee;
+  --ui-color-disabled-bg: var(--ui-color-gray-400);
+  --ui-color-disabled-text: var(--ui-color-white);
+  --ui-color-muted-text: var(--ui-color-gray-500);
+  --ui-color-body-text: var(--ui-color-gray-700);
+  --ui-color-description-text: var(--ui-color-gray-600);
+
+  /* -----------------------------------------------------------------------
+     2. Typography
+     ----------------------------------------------------------------------- */
+  --ui-font-size-xs: 0.625rem;    /* 10px */
+  --ui-font-size-sm: 0.85em;
+  --ui-font-size-md: 0.875em;     /* 14px */
+  --ui-font-size-base: 1em;       /* 16px */
+  --ui-font-weight-normal: 400;
+  --ui-font-weight-semibold: 600;
+  --ui-font-weight-bold: 700;
+  --ui-line-height-tight: 1;
+  --ui-line-height-normal: 1.5;
+
+  /* -----------------------------------------------------------------------
+     3. Spacing
+     ----------------------------------------------------------------------- */
+  --ui-space-xxs: 0.25rem;   /* 4px  */
+  --ui-space-xs: 0.5em;      /* ~8px */
+  --ui-space-sm: 0.75em;     /* ~12px */
+  --ui-space-md: 1em;        /* ~16px */
+  --ui-space-lg: 1.5rem;     /* 24px */
+  --ui-space-xl: 2rem;       /* 32px */
+
+  /* -----------------------------------------------------------------------
+     4. Border Radius
+     ----------------------------------------------------------------------- */
+  --ui-radius-sm: 4px;
+  --ui-radius-md: 0.5rem;
+  --ui-radius-lg: 0.75rem;
+  --ui-radius-full: 50%;
+  --ui-radius-pill: 999px;
+
+  /* -----------------------------------------------------------------------
+     5. Border
+     ----------------------------------------------------------------------- */
+  --ui-border-width: 1px;
+  --ui-border-width-focus: 4px;
+  --ui-border-color: var(--ui-color-border);
+  --ui-border: var(--ui-border-width) solid var(--ui-border-color);
+
+  /* -----------------------------------------------------------------------
+     6. Shadows
+     ----------------------------------------------------------------------- */
+  --ui-shadow-sm: 0 2px 2px rgba(0, 0, 0, 0.1);
+  --ui-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --ui-focus-ring: 0 0 0 3px var(--ui-color-primary-ring);
+
+  /* -----------------------------------------------------------------------
+     7. Transition
+     ----------------------------------------------------------------------- */
+  --ui-transition-fast: 0.1s ease-in-out;
+  --ui-transition-normal: 0.2s ease;
+
+  /* -----------------------------------------------------------------------
+     8. Z-Index
+     ----------------------------------------------------------------------- */
+  --ui-z-dropdown: 1000;
+
+  /* =======================================================================
+     Component Tokens
+     ======================================================================= */
+
+  /* --- Field / Input --- */
+  --ui-field-width: 100%;
+  --ui-field-padding: var(--ui-space-xs);
+  --ui-field-border-color: var(--ui-color-border);
+  --ui-field-border-radius: var(--ui-radius-sm);
+  --ui-field-font-size: var(--ui-font-size-base);
+  --ui-field-line-height: var(--ui-line-height-tight);
+  --ui-field-gap: var(--ui-space-xs);
+  --ui-field-label-color: var(--ui-color-body-text);
+  --ui-field-label-font-weight: var(--ui-font-weight-bold);
+  --ui-field-description-color: var(--ui-color-description-text);
+  --ui-field-description-font-size: var(--ui-font-size-md);
+
+  /* --- Button --- */
+  --ui-button-bg: var(--ui-color-primary);
+  --ui-button-border-color: var(--ui-color-white);
+  --ui-button-border-radius: var(--ui-radius-sm);
+  --ui-button-padding: var(--ui-space-xs) var(--ui-space-md);
+  --ui-button-font-size: var(--ui-font-size-base);
+  --ui-button-font-weight: var(--ui-font-weight-bold);
+  --ui-button-text-color: var(--ui-color-white);
+  --ui-button-gap: var(--ui-space-xs);
+  --ui-button-hover-bg: var(--ui-color-primary-hover);
+  --ui-button-hover-border-color: var(--ui-color-primary-hover);
+  --ui-button-hover-text-color: var(--ui-color-white);
+  --ui-button-disabled-bg: var(--ui-color-disabled-bg);
+  --ui-button-disabled-border-color: var(--ui-color-disabled-bg);
+  --ui-button-disabled-text-color: var(--ui-color-disabled-text);
+
+  /* --- Card --- */
+  --ui-card-bg: var(--ui-color-white);
+  --ui-card-border-color: var(--ui-color-gray-300);
+  --ui-card-border-width: var(--ui-border-width);
+  --ui-card-border-radius: var(--ui-radius-lg);
+  --ui-card-padding: 1rem;
+  --ui-card-shadow: var(--ui-shadow-sm);
+  --ui-card-focus-border-color: var(--ui-color-primary-focus);
+  --ui-card-focus-border-width: var(--ui-border-width-focus);
+
+  /* --- Collapse --- */
+  --ui-collapse-trigger-padding: 12px 16px;
+  --ui-collapse-trigger-gap: 12px;
+  --ui-collapse-title-font-weight: var(--ui-font-weight-semibold);
+  --ui-collapse-content-border-color: var(--ui-color-border-lighter);
+  --ui-collapse-body-padding: 16px;
+  --ui-collapse-disabled-opacity: 0.6;
+  --ui-collapse-icon-transition: transform var(--ui-transition-normal);
+
+  /* --- Dropdown --- */
+  --ui-dropdown-border-color: var(--ui-color-border-light);
+  --ui-dropdown-menu-min-width: 180px;
+  --ui-dropdown-menu-padding: var(--ui-space-xxs);
+  --ui-dropdown-menu-bg: var(--ui-color-white);
+  --ui-dropdown-menu-radius: var(--ui-radius-md);
+  --ui-dropdown-menu-shadow: var(--ui-shadow-md);
+  --ui-dropdown-menu-offset: 4px;
+  --ui-dropdown-menu-z: var(--ui-z-dropdown);
+
+  /* --- Radio --- */
+  --ui-radio-gap: 8px;
+  --ui-radio-font-size: var(--ui-font-size-base);
+  --ui-radio-circle-size: 16px;
+  --ui-radio-circle-border-color: #777;
+  --ui-radio-circle-border-width: 2px;
+  --ui-radio-dot-size: 8px;
+  --ui-radio-checked-color: var(--ui-color-primary);
+  --ui-radio-disabled-opacity: 0.5;
+  --ui-radio-focus-ring: var(--ui-focus-ring);
+  --ui-radio-extra-input-max-width: 10em;
+
+  /* --- Checkbox --- */
+  --ui-checkbox-gap: 8px;
+  --ui-checkbox-font-size: var(--ui-font-size-md);
+
+  /* --- Rating --- */
+  --ui-rating-icon-size: 2em;
+  --ui-rating-icon-stroke-color: var(--ui-color-gray-300);
+  --ui-rating-icon-stroke-width: 2px;
+  --ui-rating-active-color: var(--ui-color-warning);
+  --ui-rating-inactive-color: var(--ui-color-white);
+  --ui-rating-transition: all var(--ui-transition-fast);
+
+  /* --- Slider --- */
+  --ui-slider-width: 300px;
+  --ui-slider-track-height: 16px;
+  --ui-slider-track-bg: #ddd;
+  --ui-slider-track-radius: var(--ui-radius-pill);
+  --ui-slider-fill-bg: var(--ui-color-gray-800);
+  --ui-slider-thumb-size: 16px;
+  --ui-slider-thumb-bg: var(--ui-color-white);
+  --ui-slider-thumb-border-color: var(--ui-color-gray-800);
+  --ui-slider-thumb-border-width: var(--ui-border-width);
+  --ui-slider-thumb-radius: var(--ui-radius-pill);
+  --ui-slider-tick-line-width: 2px;
+  --ui-slider-tick-line-height: 6px;
+  --ui-slider-tick-line-color: #999;
+  --ui-slider-tick-label-size: var(--ui-font-size-xs);
+  --ui-slider-tick-label-color: #666;
+  --ui-slider-gap: var(--ui-space-sm);
+
+  /* --- Data Grid --- */
+  --ui-grid-cell-padding: 0.75rem 1rem;
+  --ui-grid-border-color: var(--ui-color-gray-200);
+  --ui-grid-header-font-weight: var(--ui-font-weight-semibold);
+  --ui-grid-sort-indicator-margin: 0.35rem;
+  --ui-grid-sort-indicator-size: var(--ui-font-size-sm);
+  --ui-grid-no-record-color: var(--ui-color-muted-text);
+  --ui-grid-no-record-padding: var(--ui-space-xl) var(--ui-space-md);
+
+  /* --- Fill Blank --- */
+  --ui-fill-blank-gap: var(--ui-space-md);
+}
